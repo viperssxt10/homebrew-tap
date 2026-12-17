@@ -9,7 +9,7 @@ Quit any previous Radio CMD first. If you installed it manually, move that copy 
 ```sh
 brew install gh
 gh auth login
-GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0='!gh auth git-credential' brew tap viperssxt10/tap https://github.com/viperssxt10/homebrew-tap.git
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone https://github.com/viperssxt10/homebrew-tap.git "$(brew --repository viperssxt10/tap)"
 bash "$(brew --repository viperssxt10/tap)/private-install.sh" install
 ```
 

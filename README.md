@@ -10,8 +10,11 @@ Quit any previous Radio CMD first. If you installed it manually, move that copy 
 brew install gh
 gh auth login
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone https://github.com/viperssxt10/homebrew-tap.git "$(brew --repository viperssxt10/tap)"
+brew trust --cask viperssxt10/tap/radio-cmd
 bash "$(brew --repository viperssxt10/tap)/private-install.sh" install
 ```
+
+For older Homebrew versions that lack the trust command, skip that line. Only trust the reviewed cask.
 
 ## Update
 

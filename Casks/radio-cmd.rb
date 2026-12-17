@@ -8,7 +8,7 @@ cask "radio-cmd" do
   homepage "https://github.com/viperssxt10/radio-cmd"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Radio CMD.app"
 end

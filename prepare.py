@@ -72,7 +72,7 @@ def main(version, archive):
   homepage "{URL}"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Radio CMD.app"
 end

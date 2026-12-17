@@ -1,18 +1,26 @@
-# APRS Command Center Homebrew tap
+# Radio CMD private Homebrew tap
 
-Private release preparation for Apple silicon. No installable cask has been published.
+For the owner's Apple silicon Mac. This is a private channel. Sign in to the GitHub CLI on the target Mac with access to both private repositories. No API token belongs in the cask, URL or shell script.
 
-## Maintainer workflow
+## Install
 
-After authorizing a public distribution, upload the Developer ID signed and notarized archive to a public GitHub release on viperssxt10/aprs-command-center. The tag must be vX.Y.Z and the asset must be APRS-Command-Center-X.Y.Z-arm64.zip.
-
-Run the following with the release version and path to the final ZIP.
+Quit any previous Radio CMD first. If you installed it manually, move that copy out of Applications first and keep it as a backup. Do not use Homebrew's force flag.
 
 ```sh
-python3 prepare.py X.Y.Z /path/to/APRS-Command-Center-X.Y.Z-arm64.zip
-ruby -c Casks/aprs-command-center.rb
+brew install gh
+gh auth login
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0='!gh auth git-credential' brew tap viperssxt10/tap https://github.com/viperssxt10/homebrew-tap.git
+bash "$(brew --repository viperssxt10/tap)/private-install.sh" install
 ```
 
-The tool checks the local app, compares the published download with the archive and generates the cask. Review the changes before committing. Private GitHub release downloads require authentication, so the cask is intentionally inactive while the repositories are private.
+## Update
 
-Once the source release and tap are public, installation will use `brew install --cask viperssxt10/tap/aprs-command-center`. Updates will use `brew upgrade --cask aprs-command-center`.
+```sh
+bash "$(brew --repository viperssxt10/tap)/private-install.sh" upgrade
+```
+
+Use `fetch` instead to test the authenticated download without installing. The script pulls fast-forward changes, downloads the release with gh, verifies its SHA-256 and lets Homebrew use its cache. A plain browser URL or uncached brew install can return 404 for private assets. Settings stay under Application Support. No zap or uninstall cleanup removes them.
+
+## Maintainer
+
+The radio-cmd repository's distribution/release.py drives prepare.py. It requires the signed, stapled ZIP and checks the private release against that file before changing the cask. Keep both repositories private.

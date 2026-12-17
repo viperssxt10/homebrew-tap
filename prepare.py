@@ -1,4 +1,4 @@
-"""Validate a private Radio CMD release before updating the tap."""
+"""Validate a public Radio CMD release before updating the tap."""
 import hashlib
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO = "viperssxt10/radio-cmd"
+REPO = "viperssxt10/radio-cmd-releases"
 URL = "https://github.com/" + REPO
 TARGET = Path(__file__).resolve().parent / "Casks/radio-cmd.rb"
 
@@ -16,10 +16,10 @@ def run(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def check_private(repo):
+def check_public(repo):
     meta = json.loads(run("gh", "repo", "view", repo, "--json", "nameWithOwner,visibility"))
-    if meta != {"nameWithOwner":repo,"visibility":"PRIVATE"}:
-        raise SystemExit("Private repositories only")
+    if meta != {"nameWithOwner":repo,"visibility":"PUBLIC"}:
+        raise SystemExit("Public repositories only")
 
 
 def sha(file):
@@ -50,13 +50,17 @@ def verify(version, file):
 
 def main(version, archive):
     file=Path(archive).resolve()
-    check_private(REPO)
-    check_private('viperssxt10/homebrew-tap')
+    check_public(REPO)
+    release=json.loads(run('gh','api','repos/'+REPO+'/releases/latest'))
+    if release['tag_name']!='v'+version or release['draft'] or release['prerelease']:
+        raise SystemExit('Expected latest stable release')
+    assets={a['name']:a['digest'] for a in release['assets']}
     digest=verify(version,file)
-    with tempfile.TemporaryDirectory() as tmp:
-        run('gh','release','download','v'+version,'-R',REPO,'-p',file.name,'-D',tmp)
-        if sha(Path(tmp)/file.name)!=digest:
-            raise SystemExit('Remote checksum mismatch')
+    if assets.get(file.name)!='sha256:'+digest:
+        raise SystemExit('Published digest mismatch')
+    published=run('curl','-fsSL',URL+'/releases/download/v'+version+'/'+file.name+'.sha256')
+    if published.split()!=[digest,file.name]:
+        raise SystemExit('Published checksum mismatch')
     if TARGET.exists():
         old=re.search(r'version "([^"]+)"',TARGET.read_text())[1]
         if tuple(map(int,old.split('.')))>tuple(map(int,version.split('.'))):

@@ -1,29 +1,18 @@
-# Radio CMD private Homebrew tap
+# Radio CMD for Apple silicon Macs
 
-For the owner's Apple silicon Mac. This is a private channel. Sign in to the GitHub CLI on the target Mac with access to both private repositories. No API token belongs in the cask, URL or shell script.
+[Public releases and source materials](https://github.com/viperssxt10/radio-cmd-releases/releases)
 
-## Install
+Quit Radio CMD before installation or upgrade. If you installed it manually, move Radio CMD.app out of Applications and keep it as a backup first.
 
-Quit any previous Radio CMD first. If you installed it manually, move that copy out of Applications first and keep it as a backup. Do not use Homebrew's force flag.
+    brew tap viperssxt10/tap
+    brew trust --cask viperssxt10/tap/radio-cmd
+    brew install --cask viperssxt10/tap/radio-cmd
 
-```sh
-brew install gh
-gh auth login
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone https://github.com/viperssxt10/homebrew-tap.git "$(brew --repository viperssxt10/tap)"
-brew trust --cask viperssxt10/tap/radio-cmd
-bash "$(brew --repository viperssxt10/tap)/private-install.sh" install
-```
+To update an existing Homebrew installation, run
 
-For older Homebrew versions that lack the trust command, skip that line. Only trust the reviewed cask.
+    brew update
+    brew upgrade --cask viperssxt10/tap/radio-cmd
 
-## Update
+Homebrew versions without the trust command can skip that step. No GitHub login is required. The bundled ADS-B decoder requires macOS 26.0 or later and SDR++ requires macOS 27.3 or later.
 
-```sh
-bash "$(brew --repository viperssxt10/tap)/private-install.sh" upgrade
-```
-
-Use `fetch` instead to test the authenticated download without installing. The script pulls fast-forward changes, downloads the release with gh, verifies its SHA-256 and lets Homebrew use its cache. A plain browser URL or uncached brew install can return 404 for private assets. Settings stay under Application Support. No zap or uninstall cleanup removes them.
-
-## Maintainer
-
-The radio-cmd repository's distribution/release.py drives prepare.py. It requires the signed, stapled ZIP and checks the private release against that file before changing the cask. Keep both repositories private.
+Maintainers can regenerate the cask with Python 3.11 or later and GitHub CLI using prepare.py VERSION ARCHIVE. The updater checks the latest stable public release, published hashes, signing identity, notarization and station defaults. It never publishes app binaries.

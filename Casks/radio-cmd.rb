@@ -1,11 +1,11 @@
 cask "radio-cmd" do
-  version "8.5.8"
-  sha256 "95f9d295bfe0b06eea2fd7caf3be3d0eeafb508e8e2c62a5f3cf4da4194b107f"
+  version "8.5.14"
+  sha256 "7f4aa0387973fcc61a06995af7e267a197cbca5706af4d8b7d952dc8a93b9d53"
 
-  url "https://github.com/viperssxt10/radio-cmd/releases/download/v#{version}/Radio-CMD-#{version}-arm64.zip"
+  url "https://github.com/viperssxt10/radio-cmd-releases/releases/download/v#{version}/Radio-CMD-#{version}-arm64.zip"
   name "Radio CMD"
   desc "APRS station, radio monitoring and weather dashboard"
-  homepage "https://github.com/viperssxt10/radio-cmd"
+  homepage "https://github.com/viperssxt10/radio-cmd-releases"
 
   depends_on arch: :arm64
   depends_on macos: :monterey

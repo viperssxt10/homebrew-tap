@@ -1,6 +1,6 @@
 cask "radio-cmd" do
-  version "8.5.17"
-  sha256 "dd5cdf8909dec6f5bf078bd9719255e005dea321be6eb4c17fc17151033500e4"
+  version "8.5.20"
+  sha256 "8819b0bb2e0eea8779a90e6a89069cb6c0b7c7bb43eb090bbd1dc71e49bdc02c"
 
   url "https://github.com/viperssxt10/radio-cmd-releases/releases/download/v#{version}/Radio-CMD-#{version}-arm64.zip"
   name "Radio CMD"
